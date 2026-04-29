@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --biscuit: #d8b48a;
+  --cocoa: #3a241a;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background:
+    radial-gradient(1200px 600px at 10% 0%, rgba(123, 78, 59, 0.14), rgba(123, 78, 59, 0) 55%),
+    radial-gradient(1000px 500px at 90% 12%, rgba(246, 238, 227, 1), rgba(246, 238, 227, 0) 60%),
+    linear-gradient(180deg, #fbf7f1 0%, #f6eee3 70%, #ffffff 100%);
+  color: #1f1612;
+}
+
+/* Subtle paper grain — sits above background, below content */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+}
+
+::selection {
+  background: rgba(123, 78, 59, 0.20);
+}
+
